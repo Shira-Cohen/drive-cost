@@ -25,10 +25,11 @@
 }
 
 .result-card__value {
-  font-size: 1.9rem;
-  font-weight: 800;
+  font-size: 1.55rem;
+  font-weight: 700;
   color: var(--color-text-on-dark-soft);
   line-height: 1.15;
+  opacity: 0.88;
 }
 
 .result-card__stat--hero {
@@ -141,7 +142,7 @@
   }
 
   .result-card__value {
-    font-size: 1.7rem;
+    font-size: 1.4rem;
   }
 
   .result-card {

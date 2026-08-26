@@ -43,8 +43,10 @@ export function ResultCard({ result, fuelType }: ResultCardProps) {
         <span className="result-card__value result-card__value--hero">
           {formatCostPerKm(result.fullCostPerKm)}
         </span>
-        <span className="result-card__label result-card__label--hero">עלות מלאה לק״מ</span>
-        <span className="result-card__hint">כולל ביטוח, רישוי, ירידת ערך והוצאות נוספות</span>
+        <span className="result-card__label result-card__label--hero">העלות האמיתית שלך לק״מ</span>
+        <span className="result-card__hint">
+          כולל דלק, תחזוקה, ביטוח, רישוי, ירידת ערך והוצאות נוספות
+        </span>
       </div>
 
       <button

@@ -1,12 +1,10 @@
 .annual-km__chips {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
   gap: 10px;
 }
 
 .annual-km__chip {
-  flex: 1 1 auto;
-  min-width: 84px;
   font-family: inherit;
   font-size: 0.98rem;
   font-weight: 600;
