@@ -1,6 +1,7 @@
 import type { VehicleCostFormActions } from '../hooks/useVehicleCostForm';
 import type { VehicleCostFormState } from '../types';
 import { CollapsibleSection } from './shared/CollapsibleSection';
+import { SlidersIcon } from './shared/icons';
 import { NumberField } from './shared/NumberField';
 import './AdvancedSettingsSection.css';
 
@@ -15,6 +16,7 @@ export function AdvancedSettingsSection({ form, actions }: AdvancedSettingsSecti
     <CollapsibleSection
       title="רוצה חישוב מדויק יותר?"
       subtitle="צמיגים, מימון, חניה, אגרות והוצאות אישיות"
+      icon={SlidersIcon}
       isOpen={form.isAdvancedOpen}
       onToggle={actions.toggleAdvancedOpen}
     >

@@ -1,6 +1,9 @@
 .vehicle-form {
   background: var(--color-surface);
-  border-radius: var(--radius-xl);
+  /* רדיוס מתון ורוב המשקל ניתן לגבול דק ולא לצל כבד - פחות "כרטיס SaaS צף" -
+     בניגוד מכוון לכרטיס התוצאה העגול/צף, שנשאר האלמנט הדומיננטי במסך. */
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
   padding: 28px 28px 24px;
 }

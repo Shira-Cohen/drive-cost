@@ -15,7 +15,7 @@ export function CtaBanner() {
 
   return (
     <div className="cta-banner">
-      <p className="cta-banner__title">רוצה לדעת כמה עולה לך להגיע ללקוח?</p>
+      <p className="cta-banner__title">רוצה לחשב כמה עולה לך להגיע ללקוח?</p>
       <button type="button" className="cta-banner__button" onClick={() => setShowComingSoon(true)}>
         שמור את הרכב וחשב נסיעה
       </button>

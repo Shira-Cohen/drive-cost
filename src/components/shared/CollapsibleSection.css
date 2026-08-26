@@ -32,8 +32,17 @@
 }
 
 .collapsible__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1rem;
   font-weight: 700;
+}
+
+.collapsible__icon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+  opacity: 0.85;
 }
 
 .collapsible--plain .collapsible__title {

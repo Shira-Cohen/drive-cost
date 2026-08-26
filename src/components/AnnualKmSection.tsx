@@ -3,6 +3,7 @@ import type { VehicleCostFormActions } from '../hooks/useVehicleCostForm';
 import type { VehicleCostFormState } from '../types';
 import { formatThousands } from '../utils/format';
 import { FormSection } from './shared/FormSection';
+import { RouteIcon } from './shared/icons';
 import { NumberField } from './shared/NumberField';
 import './AnnualKmSection.css';
 
@@ -14,7 +15,7 @@ interface AnnualKmSectionProps {
 /** בחירת ק"מ שנתי - אפשרויות מהירות, או הזנה חופשית תחת "אחר". */
 export function AnnualKmSection({ form, actions }: AnnualKmSectionProps) {
   return (
-    <FormSection title="כמה ק״מ אתה נוסע בשנה?">
+    <FormSection title="כמה ק״מ אתה נוסע בשנה?" icon={RouteIcon}>
       <div className="annual-km__chips" role="group" aria-label="ק״מ שנתי">
         {ANNUAL_KM_PRESETS.map((preset) => {
           const isSelected = !form.isCustomAnnualKm && form.annualKm === preset;

@@ -20,7 +20,18 @@
 }
 
 .result-breakdown__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--color-text-on-dark-muted);
+}
+
+.result-breakdown__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .result-breakdown__value {

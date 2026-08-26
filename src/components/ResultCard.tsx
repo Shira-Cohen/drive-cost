@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { getCostBreakdown } from '../utils/calculations';
+import { getCostBreakdown, getCostBreakdownGroups } from '../utils/calculations';
 import { formatCostPerKm } from '../utils/format';
 import type { CostResult, FuelType } from '../types';
+import { CostBreakdownBar } from './CostBreakdownBar';
 import { CtaBanner } from './CtaBanner';
 import { ResultBreakdown } from './ResultBreakdown';
 import './ResultCard.css';
@@ -30,24 +31,50 @@ export function ResultCard({ result, fuelType }: ResultCardProps) {
   }
 
   const breakdownItems = getCostBreakdown(result, fuelType);
+  const breakdownGroups = getCostBreakdownGroups(result, fuelType);
 
   return (
     <aside className="result-card">
-      <div className="result-card__stat">
-        <span className="result-card__value">{formatCostPerKm(result.directCostPerKm)}</span>
-        <span className="result-card__label">עלות ישירה לק״מ</span>
-        <span className="result-card__hint">דלק/חשמל + טיפולים ותחזוקה</span>
+      <p className="result-card__eyebrow">כל ק״מ שלך עולה באמת</p>
+
+      <div className="result-card__hero">
+        <span
+          className={`result-card__hero-value${result.isFullValid ? '' : ' result-card__hero-value--pending'}`}
+        >
+          {result.isFullValid ? formatCostPerKm(result.fullCostPerKm) : '—'}
+        </span>
+        {result.isFullValid && <span className="result-card__hero-unit">לק״מ</span>}
       </div>
 
-      <div className="result-card__stat result-card__stat--hero">
-        <span className="result-card__value result-card__value--hero">
-          {formatCostPerKm(result.fullCostPerKm)}
-        </span>
-        <span className="result-card__label result-card__label--hero">העלות האמיתית שלך לק״מ</span>
-        <span className="result-card__hint">
-          כולל דלק, תחזוקה, ביטוח, רישוי, ירידת ערך והוצאות נוספות
-        </span>
+      <p className="result-card__hero-hint">
+        {result.isFullValid
+          ? 'כולל דלק, תחזוקה, ביטוח, רישוי, ירידת ערך והוצאות נוספות'
+          : 'השלם את ההוצאות השנתיות כדי לקבל את העלות האמיתית'}
+      </p>
+
+      <div className="result-card__secondary">
+        <div className="result-card__secondary-stat">
+          <span className="result-card__secondary-value">
+            {formatCostPerKm(result.directCostPerKm)}
+          </span>
+          <span className="result-card__secondary-label">נסיעה שוטפת</span>
+        </div>
+        <div className="result-card__secondary-divider" aria-hidden="true" />
+        <div className="result-card__secondary-stat">
+          <span
+            className={`result-card__secondary-value${result.isFullValid ? '' : ' result-card__secondary-value--pending'}`}
+          >
+            {result.isFullValid ? formatCostPerKm(result.fixedCostPerKm) : '—'}
+          </span>
+          <span className="result-card__secondary-label">אחזקת הרכב</span>
+        </div>
       </div>
+
+      {result.isFullValid && (
+        <div className="result-card__bar">
+          <CostBreakdownBar groups={breakdownGroups} totalPerKm={result.fullCostPerKm} />
+        </div>
+      )}
 
       <button
         type="button"
@@ -80,7 +107,7 @@ export function ResultCard({ result, fuelType }: ResultCardProps) {
         </div>
       </div>
 
-      <CtaBanner />
+      {result.isFullValid && <CtaBanner />}
     </aside>
   );
 }

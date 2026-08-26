@@ -1,6 +1,7 @@
 import type { VehicleCostFormActions } from '../hooks/useVehicleCostForm';
 import type { VehicleCostFormState } from '../types';
 import { FormSection } from './shared/FormSection';
+import { ListIcon } from './shared/icons';
 import { NumberField } from './shared/NumberField';
 
 interface AnnualExpensesSectionProps {
@@ -11,7 +12,7 @@ interface AnnualExpensesSectionProps {
 /** הוצאות שנתיות עיקריות: טיפולים, ביטוחים, טסט ורישוי. */
 export function AnnualExpensesSection({ form, actions }: AnnualExpensesSectionProps) {
   return (
-    <FormSection title="הוצאות שנתיות">
+    <FormSection title="הוצאות שנתיות" icon={ListIcon}>
       <NumberField
         label="טיפולים ותיקונים בשנה"
         unit="₪"

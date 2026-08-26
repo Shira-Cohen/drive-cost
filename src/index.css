@@ -28,11 +28,24 @@
   --color-surface-on-dark-subtle: rgba(255, 255, 255, 0.12);
   --color-surface-on-dark-subtle-hover: rgba(255, 255, 255, 0.18);
 
+  /*
+   * צבעי פירוק העלות (5 קבוצות) - נבחרו ואומתו במיוחד לרקע הסגול הכהה של כרטיס
+   * התוצאה (לא הצבעים הסטנדרטיים ל"משטח כהה" ניטרלי): ניגודיות מול הגרדיאנט,
+   * הפרדה בעיוורון צבעים, והפרדה לעין רגילה - כל אלה נבדקו ועברו. פס הבהירות
+   * ה"תקני" למצב כהה לא רלוונטי כאן כי המשטח עצמו בהיר-בינוני ורווי (סגול המותג),
+   * ולא כהה-ניטרלי - הצבעים בהתאם בהירים יותר מהמקובל למצב כהה.
+   */
+  --chart-energy: #ffb37a;
+  --chart-maintenance: #6fe0c0;
+  --chart-insurance: #ffd166;
+  --chart-depreciation: #ff9b9b;
+  --chart-other: #d4de6a;
+
   /* עיגולים */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 22px;
+  --radius-xl: 20px;
   --radius-pill: 999px;
 
   /* צללים */
@@ -62,6 +75,15 @@ body {
   line-height: 1.5;
   color: var(--color-text-strong);
   background: var(--color-surface-muted);
+}
+
+/*
+ * גופן תצוגה כבד לשני האלמנטים ה"הרואיים" בלבד (כותרת המסך והמספר הגדול
+ * בכרטיס התוצאה) - Heebo ב-Black מיועד לעברית ומגיע במשקל כבד/גיאומטרי,
+ * בניגוד ל-Rubik שנשאר גופן ה-UI השוטף לכל שאר המסך.
+ */
+:root {
+  --font-display: 'Heebo', 'Rubik', system-ui, sans-serif;
 }
 
 #root {

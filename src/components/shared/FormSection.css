@@ -12,10 +12,19 @@
 }
 
 .form-section__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-text-strong);
   margin: 0 0 16px;
+}
+
+.form-section__icon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+  opacity: 0.85;
 }
 
 .form-section__content {

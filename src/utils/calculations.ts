@@ -1,7 +1,13 @@
 // לוגיקת החישוב של עלות הק"מ.
 // כל הפונקציות כאן טהורות (pure) ומגנות על חלוקה באפס - לעולם לא מחזירות NaN / Infinity.
 
-import type { CostBreakdownItem, CostResult, VehicleCostFormState } from '../types';
+import { COST_GROUP_LABELS, COST_GROUP_ORDER } from '../constants/breakdownGroups';
+import type {
+  CostBreakdownGroup,
+  CostBreakdownItem,
+  CostResult,
+  VehicleCostFormState,
+} from '../types';
 
 /** הופך שדה מספרי ריק ל-0, כדי שיהיה בטוח לחשב איתו. */
 function toNumber(value: number | ''): number {
@@ -69,8 +75,17 @@ export function calculateDriveCost(form: VehicleCostFormState): CostResult {
 
   const fullCostPerKm = directCostPerKm + fixedCostPerKm;
 
+  // הוצאות החובה שבלעדיהן "העלות האמיתית" עדיין חלקית ומטעה - שווה '' (טרם הוזן),
+  // ולא 0, כדי שערך 0 שהוזן במפורש עדיין יחשב כ"הוזן".
+  const hasMandatoryFixedData =
+    form.maintenanceAnnual !== '' &&
+    form.insuranceAnnual !== '' &&
+    form.licenseAnnual !== '' &&
+    form.vehicleValue !== '';
+
   return {
     isValid: hasAnnualKm && hasEnergyData,
+    isFullValid: hasAnnualKm && hasEnergyData && hasMandatoryFixedData,
     energyCostPerKm,
     maintenanceCostPerKm,
     tiresCostPerKm,
@@ -87,7 +102,10 @@ export function calculateDriveCost(form: VehicleCostFormState): CostResult {
   };
 }
 
-/** בונה את רשימת הפירוט להצגה מתחת לתוצאה, לפי סדר הופעה קבוע. */
+/**
+ * בונה את רשימת הפירוט המפורטת (9 שורות) להצגה תחת "הצג פירוט", לפי סדר קבוע.
+ * לכל שורה יש קבוצת-על (group) שקובעת את צבעה - זהה לצבע המקטע שלה בפס הקומפקטי.
+ */
 export function getCostBreakdown(
   result: CostResult,
   fuelType: VehicleCostFormState['fuelType'],
@@ -97,14 +115,64 @@ export function getCostBreakdown(
       key: 'energy',
       label: fuelType === 'electric' ? 'חשמל' : 'דלק',
       amountPerKm: result.energyCostPerKm,
+      group: 'energy',
     },
-    { key: 'maintenance', label: 'טיפולים ותיקונים', amountPerKm: result.maintenanceCostPerKm },
-    { key: 'tires', label: 'צמיגים', amountPerKm: result.tiresCostPerKm },
-    { key: 'insurance', label: 'ביטוחים', amountPerKm: result.insuranceCostPerKm },
-    { key: 'license', label: 'טסט ורישוי', amountPerKm: result.licenseCostPerKm },
-    { key: 'depreciation', label: 'ירידת ערך', amountPerKm: result.depreciationCostPerKm },
-    { key: 'financing', label: 'מימון', amountPerKm: result.financingCostPerKm },
-    { key: 'parkingTolls', label: 'חניה ואגרות', amountPerKm: result.parkingTollsCostPerKm },
-    { key: 'custom', label: 'הוצאות נוספות', amountPerKm: result.customExpensesCostPerKm },
+    {
+      key: 'maintenance',
+      label: 'טיפולים ותיקונים',
+      amountPerKm: result.maintenanceCostPerKm,
+      group: 'maintenance',
+    },
+    { key: 'tires', label: 'צמיגים', amountPerKm: result.tiresCostPerKm, group: 'maintenance' },
+    {
+      key: 'insurance',
+      label: 'ביטוחים',
+      amountPerKm: result.insuranceCostPerKm,
+      group: 'insurance',
+    },
+    {
+      key: 'license',
+      label: 'טסט ורישוי',
+      amountPerKm: result.licenseCostPerKm,
+      group: 'insurance',
+    },
+    {
+      key: 'depreciation',
+      label: 'ירידת ערך',
+      amountPerKm: result.depreciationCostPerKm,
+      group: 'depreciation',
+    },
+    { key: 'financing', label: 'מימון', amountPerKm: result.financingCostPerKm, group: 'other' },
+    {
+      key: 'parkingTolls',
+      label: 'חניה ואגרות',
+      amountPerKm: result.parkingTollsCostPerKm,
+      group: 'other',
+    },
+    {
+      key: 'custom',
+      label: 'הוצאות נוספות',
+      amountPerKm: result.customExpensesCostPerKm,
+      group: 'other',
+    },
   ];
+}
+
+/**
+ * מקבץ את הפירוט המפורט ל-5 קבוצות-על עבור פס הפירוק הקומפקטי בכרטיס התוצאה.
+ * סכום 5 הקבוצות שווה בדיוק לעלות המלאה לק"מ.
+ */
+export function getCostBreakdownGroups(
+  result: CostResult,
+  fuelType: VehicleCostFormState['fuelType'],
+): CostBreakdownGroup[] {
+  const items = getCostBreakdown(result, fuelType);
+
+  return COST_GROUP_ORDER.map((groupKey) => ({
+    key: groupKey,
+    label: COST_GROUP_LABELS[groupKey],
+    amountPerKm: items
+      .filter((item) => item.group === groupKey)
+      .reduce((sum, item) => sum + item.amountPerKm, 0),
+  }));
 }

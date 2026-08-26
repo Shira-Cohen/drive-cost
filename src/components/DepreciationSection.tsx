@@ -2,6 +2,7 @@ import type { VehicleCostFormActions } from '../hooks/useVehicleCostForm';
 import type { VehicleCostFormState } from '../types';
 import { formatWholeCurrency } from '../utils/format';
 import { FormSection } from './shared/FormSection';
+import { TrendDownIcon } from './shared/icons';
 import { NumberField } from './shared/NumberField';
 import './DepreciationSection.css';
 
@@ -16,7 +17,7 @@ export function DepreciationSection({ form, actions }: DepreciationSectionProps)
   const annualDepreciation = vehicleValue * (form.depreciationPercent / 100);
 
   return (
-    <FormSection title="ירידת ערך">
+    <FormSection title="ירידת ערך" icon={TrendDownIcon}>
       <NumberField
         label="כמה הרכב שווה היום?"
         unit="₪"

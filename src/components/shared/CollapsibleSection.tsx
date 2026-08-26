@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import './CollapsibleSection.css';
 
 interface CollapsibleSectionProps {
   title: string;
   subtitle?: string;
+  icon?: ComponentType<{ className?: string }>;
   isOpen: boolean;
   onToggle: () => void;
   children: ReactNode;
@@ -14,6 +15,7 @@ interface CollapsibleSectionProps {
 export function CollapsibleSection({
   title,
   subtitle,
+  icon: Icon,
   isOpen,
   onToggle,
   children,
@@ -28,7 +30,10 @@ export function CollapsibleSection({
         onClick={onToggle}
       >
         <span className="collapsible__trigger-text">
-          <span className="collapsible__title">{title}</span>
+          <span className="collapsible__title">
+            {Icon && <Icon className="collapsible__icon" />}
+            {title}
+          </span>
           {subtitle && <span className="collapsible__subtitle">{subtitle}</span>}
         </span>
         <svg

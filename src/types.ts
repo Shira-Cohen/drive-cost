@@ -46,17 +46,36 @@ export interface VehicleCostFormState {
   customExpenses: CustomExpense[];
 }
 
-/** פריט בפירוט העלות לק"מ. */
+/**
+ * קבוצת-על שאליה שייך כל פריט פירוט - משמשת לצביעה ולקיבוץ העלות לק"מ
+ * ל-5 מקטעים בפס הפירוק הקומפקטי בכרטיס התוצאה.
+ */
+export type CostGroupKey = 'energy' | 'maintenance' | 'insurance' | 'depreciation' | 'other';
+
+/** פריט בפירוט העלות לק"מ (הרשימה המפורטת - "הצג פירוט"). */
 export interface CostBreakdownItem {
   key: string;
+  label: string;
+  amountPerKm: number;
+  group: CostGroupKey;
+}
+
+/** סכום קבוצה אחת בפס הפירוק הקומפקטי. */
+export interface CostBreakdownGroup {
+  key: CostGroupKey;
   label: string;
   amountPerKm: number;
 }
 
 /** תוצאת החישוב המלאה. */
 export interface CostResult {
-  /** האם יש מספיק נתונים כדי להציג תוצאה משמעותית. */
+  /** האם יש מספיק נתונים כדי לחשב עלות ישירה משמעותית (דלק/חשמל + ק"מ שנתי). */
   isValid: boolean;
+  /**
+   * האם הוזנו גם כל הוצאות החובה השנתיות (טיפולים, ביטוח, טסט ורישוי, שווי רכב) -
+   * כלומר האם "העלות האמיתית" מייצגת חישוב מלא ולא חלקי/מטעה.
+   */
+  isFullValid: boolean;
 
   energyCostPerKm: number;
   maintenanceCostPerKm: number;
