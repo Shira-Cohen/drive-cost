@@ -1,0 +1,66 @@
+.number-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.number-field__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.number-field__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.number-field__unit {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-pill);
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.number-field__input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--color-text-strong);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+  appearance: textfield;
+}
+
+.number-field__input::placeholder {
+  color: var(--color-text-faint);
+}
+
+.number-field__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.number-field__input::-webkit-outer-spin-button,
+.number-field__input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.number-field__helper {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}

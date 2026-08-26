@@ -1,0 +1,32 @@
+.annual-km__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.annual-km__chip {
+  flex: 1 1 auto;
+  min-width: 84px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-text-strong);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.annual-km__chip:hover {
+  border-color: var(--color-primary);
+}
+
+.annual-km__chip--selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 4px 10px -4px var(--color-primary-shadow);
+}

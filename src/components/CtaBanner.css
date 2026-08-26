@@ -1,0 +1,47 @@
+.cta-banner {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-on-dark);
+  text-align: center;
+}
+
+.cta-banner__title {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-on-dark);
+}
+
+.cta-banner__button {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-primary-strong);
+  background: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 13px 20px;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.cta-banner__button:hover {
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+  transform: translateY(-1px);
+}
+
+.cta-banner__note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--color-text-on-dark-muted);
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 220ms ease, max-height 220ms ease;
+}
+
+.cta-banner__note--visible {
+  opacity: 1;
+  max-height: 40px;
+}

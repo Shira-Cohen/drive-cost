@@ -1,0 +1,11 @@
+.fuel-section__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .fuel-section__fields {
+    grid-template-columns: 1fr;
+  }
+}

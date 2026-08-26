@@ -1,0 +1,17 @@
+.vehicle-form {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 28px 28px 24px;
+}
+
+.vehicle-form__advanced {
+  margin-top: 22px;
+}
+
+@media (max-width: 640px) {
+  .vehicle-form {
+    padding: 22px 18px 20px;
+    border-radius: var(--radius-lg);
+  }
+}
