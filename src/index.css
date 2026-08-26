@@ -1,25 +1,32 @@
 :root {
-  /* מותג "על הדרך" - קרם/זית/כתום, לא סגול/פיננסי. */
-  --color-cream: #fbf8f1;
-  --color-cream-soft: #f6f0e5;
-  --color-charcoal: #18252d;
-  --color-charcoal-muted: #5b6b72;
-  --color-charcoal-faint: #8b9aa0;
+  /*
+   * מותג "על הדרך" - חם, בהיר, שמשי. צהוב/כתום הוא צבע המותג הדומיננטי; זית
+   * הוא צבע משני שמופיע רק במקומות שקשורים ממש לרכב/דלק (בחירת סוג הנעה,
+   * מד הדלק, קטגוריית "דלק" בפירוט). לא ירוק בכל מקום שיש בו "נבחר/פעיל".
+   */
+  --color-cream: #fbf7ef;
+  --color-cream-soft: #f7f1e6;
+  --color-charcoal: #17252d;
+  --color-charcoal-muted: #747a7d;
+  --color-charcoal-faint: #9aa0a2;
 
-  --color-olive: #4f6936;
-  --color-olive-strong: #3f5629;
+  --color-olive: #4f6638;
+  --color-olive-strong: #3d4f2b;
   --color-olive-soft: #6f8950;
-  --color-olive-bg: #eff2e7;
+  --color-olive-bg: #eef1e7;
   --color-on-olive: #ffffff;
-  --color-olive-ring: rgba(79, 105, 54, 0.18);
+  --color-olive-ring: rgba(79, 102, 56, 0.18);
 
-  --color-orange: #f5a21a;
-  --color-orange-hover: #e9900a;
-  --color-orange-soft: #fff1d6;
+  --color-orange: #f6a81a;
+  --color-orange-hover: #e9970c;
+  --color-orange-soft: #fff1ce;
+  --color-orange-soft-alt: #fff5df;
+  --color-orange-strong: #b8720a;
   --color-on-orange: #ffffff;
+  --color-orange-ring: rgba(246, 168, 26, 0.25);
 
   --color-surface: #ffffff;
-  --color-border: #e4ded3;
+  --color-border: #e6ddd0;
   --color-danger: #c2483f;
 
   /*

@@ -37,8 +37,8 @@
 
 .advanced-settings__custom-name:focus {
   outline: none;
-  border-color: var(--color-olive);
-  box-shadow: 0 0 0 3px var(--color-olive-ring);
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px var(--color-orange-ring);
 }
 
 .advanced-settings__custom-amount {
@@ -71,8 +71,8 @@
 
 .advanced-settings__custom-amount-input:focus {
   outline: none;
-  border-color: var(--color-olive);
-  box-shadow: 0 0 0 3px var(--color-olive-ring);
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px var(--color-orange-ring);
 }
 
 .advanced-settings__custom-amount-unit {
@@ -110,8 +110,8 @@
   font-family: inherit;
   font-size: 0.92rem;
   font-weight: 600;
-  color: var(--color-olive-strong);
-  background: var(--color-olive-bg);
+  color: var(--color-orange-strong);
+  background: var(--color-orange-soft);
   border: none;
   border-radius: var(--radius-md);
   padding: 10px 16px;
@@ -120,5 +120,5 @@
 }
 
 .advanced-settings__add-button:hover {
-  background: var(--color-border);
+  background: var(--color-orange-soft-alt);
 }

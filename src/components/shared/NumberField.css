@@ -4,59 +4,62 @@
   gap: 6px;
 }
 
-.number-field__label-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 .number-field__label {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--color-charcoal);
 }
 
-.number-field__unit {
-  flex-shrink: 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-charcoal-muted);
-  background: var(--color-cream-soft);
-  border-radius: var(--radius-pill);
-  padding: 3px 10px;
-  white-space: nowrap;
-}
-
-.number-field__input {
-  width: 100%;
+.number-field__control {
+  display: flex;
+  align-items: center;
   height: 52px;
-  box-sizing: border-box;
-  font-family: inherit;
-  font-size: 1.02rem;
-  color: var(--color-charcoal);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 0 14px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.number-field__control:focus-within {
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px var(--color-orange-ring);
+}
+
+.number-field__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 1.02rem;
+  color: var(--color-charcoal);
+  padding: 0;
   appearance: textfield;
+}
+
+.number-field__input:focus {
+  outline: none;
 }
 
 .number-field__input::placeholder {
   color: var(--color-charcoal-faint);
 }
 
-.number-field__input:focus {
-  outline: none;
-  border-color: var(--color-olive);
-  box-shadow: 0 0 0 3px var(--color-olive-ring);
-}
-
 .number-field__input::-webkit-outer-spin-button,
 .number-field__input::-webkit-inner-spin-button {
   appearance: none;
   margin: 0;
+}
+
+.number-field__unit {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-charcoal-muted);
+  padding-inline-start: 8px;
+  white-space: nowrap;
 }
 
 .number-field__helper {

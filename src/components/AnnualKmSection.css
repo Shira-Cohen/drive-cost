@@ -18,13 +18,13 @@
 }
 
 .annual-km__chip:hover {
-  border-color: var(--color-olive-soft);
+  border-color: var(--color-orange);
 }
 
-/* בכוונה תג עדין (outline + טינט ירוק) ולא מילוי מלא - שונה מסלקטור סוג ההנעה,
-   כדי שלא כל בחירה במסך תיראה אותו דבר. */
+/* תג עדין (outline + טינט חם) ולא מילוי מלא - שונה מסלקטור סוג ההנעה, שנשאר
+   olive כי הוא קשור ישירות לדלק/רכב. כאן אין קשר לדלק, אז הצבע הוא כתום-זהוב. */
 .annual-km__chip--selected {
-  background: var(--color-olive-bg);
-  border-color: var(--color-olive);
-  color: var(--color-olive-strong);
+  background: var(--color-orange-soft);
+  border-color: var(--color-orange);
+  color: var(--color-orange-strong);
 }

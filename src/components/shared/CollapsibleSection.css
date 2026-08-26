@@ -41,14 +41,13 @@
 
 .collapsible__icon {
   flex-shrink: 0;
-  color: var(--color-olive);
-  opacity: 0.85;
+  color: var(--color-charcoal-muted);
 }
 
 .collapsible--plain .collapsible__title {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-olive);
+  color: var(--color-orange-strong);
 }
 
 .collapsible__subtitle {
@@ -59,7 +58,7 @@
 
 .collapsible__chevron {
   flex-shrink: 0;
-  color: var(--color-olive);
+  color: var(--color-orange-strong);
   transition: transform 250ms ease;
 }
 

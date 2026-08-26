@@ -15,6 +15,8 @@ interface ResultCardProps {
  * כרטיס התוצאה - "לוח מחוונים" קטן של הרכב, לא output box. תמיד מציג את אותו
  * מבנה; לפני שיש חישוב מלא ותקין (result.isFullValid) המספרים מוצגים כ"—"
  * ומד הדלק במצב עדין/לא פעיל, כדי לא להציג תוצאה סופית מטעה מוקדם מדי.
+ * המספר הגדול הוא האלמנט הדומיננטי - בלי קופסה מסביבו; המד משלים אותו,
+ * לא מתחרה בו.
  */
 export function ResultCard({ result, form }: ResultCardProps) {
   const { isFullValid, fullCostPerKm, energyCostPerKm } = result;
@@ -35,13 +37,12 @@ export function ResultCard({ result, form }: ResultCardProps) {
             <span className="result-card__hero-unit">לק״מ</span>
           </div>
           {isFullValid ? (
-            <p className="result-card__hero-annual">
-              כ-{formatWholeCurrency(fullCostPerKm * annualKm)} בשנה
-              <span className="result-card__hero-annual-note">
-                {' '}
-                ({formatThousands(annualKm)} ק״מ)
-              </span>
-            </p>
+            <>
+              <p className="result-card__hero-annual">
+                כ-{formatWholeCurrency(fullCostPerKm * annualKm)} בשנה
+              </p>
+              <p className="result-card__hero-annual-note">{formatThousands(annualKm)} ק״מ בשנה</p>
+            </>
           ) : (
             <p className="result-card__hero-hint">התוצאה תתעדכן כאן תוך כדי מילוי הפרטים</p>
           )}

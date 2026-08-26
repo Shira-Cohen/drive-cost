@@ -4,7 +4,6 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
 }
 
 .expense-breakdown__item {
@@ -15,13 +14,17 @@
   align-items: center;
   gap: 4px;
   text-align: center;
-  padding: 12px 8px;
-  border-radius: var(--radius-md);
-  background: var(--color-cream-soft);
+  padding: 0 12px;
+}
+
+/* קו מפריד עדין בין קטגוריות, לא card נפרד לכל אחת. */
+.expense-breakdown__item:not(:first-child) {
+  border-inline-start: 1px solid var(--color-border);
 }
 
 .expense-breakdown__icon {
   display: flex;
+  color: var(--color-charcoal-muted);
 }
 
 .expense-breakdown__label {
@@ -42,13 +45,26 @@
   font-weight: 600;
 }
 
+/*
+ * במקום wrap לשורה שנייה (שיוצר קו מפריד תלוש בתחילת השורה החדשה - הפריט
+ * הראשון בשורה 2 עדיין "לא הילד הראשון ב-DOM" ולכן מקבל border-inline-start
+ * בטעות), נשארים בשורה אחת ומאפשרים גלילה אופקית - כך המבנה "שורה אחת נקייה"
+ * נשמר גם במובייל.
+ */
 @media (max-width: 640px) {
   .expense-breakdown {
-    gap: 6px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    /* רמז עדין שיש עוד קטגוריות לגלול אליהן, כשהן לא כולן נכנסות ברוחב המסך. */
+    mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
   }
 
   .expense-breakdown__item {
-    min-width: 80px;
-    padding: 10px 6px;
+    flex: 0 0 auto;
+    min-width: 70px;
+    padding: 0 7px;
   }
 }

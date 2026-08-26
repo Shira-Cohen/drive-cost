@@ -20,7 +20,7 @@
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-olive);
+  color: var(--color-orange-strong);
   background: none;
   border: none;
   padding: 2px 4px;
@@ -50,8 +50,8 @@
 
 .depreciation__rate-input:focus {
   outline: none;
-  border-color: var(--color-olive);
-  box-shadow: 0 0 0 3px var(--color-olive-ring);
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px var(--color-orange-ring);
 }
 
 .depreciation__amount {

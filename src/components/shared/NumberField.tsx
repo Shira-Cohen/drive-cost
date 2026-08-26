@@ -13,7 +13,12 @@ interface NumberFieldProps {
   step?: number;
 }
 
-/** שדה מספרי גדול וברור, עם יחידה (₪ / ק"מ / ליטר וכו') וטקסט עזרה אופציונלי. */
+/**
+ * שדה מספרי גדול וברור. היחידה (₪ / ק"מ / ליטר ל-100 ק"מ וכו') יושבת כ-suffix
+ * מחובר בתוך אותו wrapper של השדה - לא pill נפרד מעליו. הגבול/הרקע/ה-focus
+ * ring יושבים על ה-wrapper, וה-input עצמו שקוף בלי גבול משלו - כך שהיחידה
+ * לא "עולה" על טקסט הערך (ה-input הוא sibling ב-flex, לא overlay).
+ */
 export function NumberField({
   label,
   value,
@@ -28,26 +33,26 @@ export function NumberField({
 
   return (
     <div className="number-field">
-      <div className="number-field__label-row">
-        <label className="number-field__label" htmlFor={inputId}>
-          {label}
-        </label>
+      <label className="number-field__label" htmlFor={inputId}>
+        {label}
+      </label>
+      <div className="number-field__control">
+        <input
+          id={inputId}
+          className="number-field__input"
+          type="number"
+          inputMode="decimal"
+          min={min}
+          step={step}
+          placeholder={placeholder}
+          value={value}
+          onChange={(event) => {
+            const raw = event.target.value;
+            onChange(raw === '' ? '' : Number(raw));
+          }}
+        />
         {unit && <span className="number-field__unit">{unit}</span>}
       </div>
-      <input
-        id={inputId}
-        className="number-field__input"
-        type="number"
-        inputMode="decimal"
-        min={min}
-        step={step}
-        placeholder={placeholder}
-        value={value}
-        onChange={(event) => {
-          const raw = event.target.value;
-          onChange(raw === '' ? '' : Number(raw));
-        }}
-      />
       {helperText && <p className="number-field__helper">{helperText}</p>}
     </div>
   );

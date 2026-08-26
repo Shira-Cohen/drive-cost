@@ -23,8 +23,7 @@
 
 .form-section__icon {
   flex-shrink: 0;
-  color: var(--color-olive);
-  opacity: 0.85;
+  color: var(--color-charcoal-muted);
 }
 
 .form-section__content {

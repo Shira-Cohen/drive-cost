@@ -36,8 +36,8 @@ export function ExpenseBreakdown({ groups, totalPerKm, annualKm, fuelType }: Exp
 
         return (
           <li className="expense-breakdown__item" key={group.key}>
-            <span className="expense-breakdown__icon" style={{ color }}>
-              <Icon size={18} strokeWidth={1.7} />
+            <span className="expense-breakdown__icon">
+              <Icon size={17} strokeWidth={1.7} />
             </span>
             <span className="expense-breakdown__label">{group.label}</span>
             <span className="expense-breakdown__price">{formatWholeCurrency(annualAmount)}</span>
