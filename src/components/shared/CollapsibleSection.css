@@ -1,5 +1,5 @@
 .collapsible--card {
-  background: var(--color-surface-muted);
+  background: var(--color-cream-soft);
   border: 1.5px dashed var(--color-border);
   border-radius: var(--radius-lg);
   padding: 4px 18px;
@@ -22,7 +22,7 @@
   cursor: pointer;
   font-family: inherit;
   text-align: start;
-  color: var(--color-text-strong);
+  color: var(--color-charcoal);
 }
 
 .collapsible__trigger-text {
@@ -41,25 +41,25 @@
 
 .collapsible__icon {
   flex-shrink: 0;
-  color: var(--color-primary);
+  color: var(--color-olive);
   opacity: 0.85;
 }
 
 .collapsible--plain .collapsible__title {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-olive);
 }
 
 .collapsible__subtitle {
   font-size: 0.82rem;
   font-weight: 400;
-  color: var(--color-text-muted);
+  color: var(--color-charcoal-muted);
 }
 
 .collapsible__chevron {
   flex-shrink: 0;
-  color: var(--color-primary);
+  color: var(--color-olive);
   transition: transform 250ms ease;
 }
 

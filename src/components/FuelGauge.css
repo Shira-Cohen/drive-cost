@@ -1,0 +1,105 @@
+.fuel-gauge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 190px;
+  margin: 0 auto;
+}
+
+.fuel-gauge__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fuel-gauge__track {
+  stroke: var(--color-border);
+  stroke-width: 11;
+}
+
+.fuel-gauge__zone-low {
+  stroke: var(--color-orange);
+  stroke-width: 11;
+  transition: opacity 200ms ease;
+}
+
+.fuel-gauge__zone-main {
+  stroke: var(--color-olive);
+  stroke-width: 11;
+  transition: opacity 200ms ease;
+}
+
+.fuel-gauge__tick {
+  stroke: var(--color-surface);
+  stroke-width: 2;
+}
+
+.fuel-gauge__needle {
+  stroke: var(--color-charcoal);
+  stroke-width: 3;
+  transition: opacity 200ms ease;
+}
+
+.fuel-gauge__pivot {
+  fill: var(--color-charcoal);
+}
+
+.fuel-gauge--inactive .fuel-gauge__zone-low,
+.fuel-gauge--inactive .fuel-gauge__zone-main {
+  opacity: 0.22;
+}
+
+.fuel-gauge--inactive .fuel-gauge__needle,
+.fuel-gauge--inactive .fuel-gauge__pivot {
+  opacity: 0.3;
+}
+
+.fuel-gauge__icon {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-charcoal-muted);
+}
+
+.fuel-gauge__labels {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+  pointer-events: none;
+}
+
+.fuel-gauge__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-charcoal-faint);
+}
+
+.fuel-gauge__caption {
+  margin: 4px 0 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.fuel-gauge__caption-title {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-charcoal-muted);
+}
+
+.fuel-gauge__caption-value {
+  display: block;
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.fuel-gauge__caption-percent {
+  font-weight: 500;
+  color: var(--color-charcoal-muted);
+}

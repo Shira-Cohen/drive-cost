@@ -1,0 +1,54 @@
+.expense-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.expense-breakdown__item {
+  flex: 1 1 auto;
+  min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-cream-soft);
+}
+
+.expense-breakdown__icon {
+  display: flex;
+}
+
+.expense-breakdown__label {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--color-charcoal-muted);
+  line-height: 1.3;
+}
+
+.expense-breakdown__price {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.expense-breakdown__percent {
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .expense-breakdown {
+    gap: 6px;
+  }
+
+  .expense-breakdown__item {
+    min-width: 80px;
+    padding: 10px 6px;
+  }
+}

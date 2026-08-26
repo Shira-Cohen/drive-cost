@@ -6,25 +6,25 @@
 
 .annual-km__chip {
   font-family: inherit;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color-text-strong);
+  color: var(--color-charcoal);
   background: var(--color-surface);
   border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  padding: 11px 16px;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease,
-    box-shadow 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .annual-km__chip:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-olive-soft);
 }
 
+/* בכוונה תג עדין (outline + טינט ירוק) ולא מילוי מלא - שונה מסלקטור סוג ההנעה,
+   כדי שלא כל בחירה במסך תיראה אותו דבר. */
 .annual-km__chip--selected {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: 0 4px 10px -4px var(--color-primary-shadow);
+  background: var(--color-olive-bg);
+  border-color: var(--color-olive);
+  color: var(--color-olive-strong);
 }

@@ -5,14 +5,14 @@
 .depreciation__rate-text {
   margin: 0;
   font-size: 0.92rem;
-  color: var(--color-text-muted);
+  color: var(--color-charcoal-muted);
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .depreciation__rate-text strong {
-  color: var(--color-text-strong);
+  color: var(--color-charcoal);
   font-weight: 700;
 }
 
@@ -20,7 +20,7 @@
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-olive);
   background: none;
   border: none;
   padding: 2px 4px;
@@ -34,14 +34,14 @@
   align-items: center;
   gap: 8px;
   font-size: 0.92rem;
-  color: var(--color-text-muted);
+  color: var(--color-charcoal-muted);
 }
 
 .depreciation__rate-input {
   width: 64px;
   font-family: inherit;
   font-size: 0.95rem;
-  color: var(--color-text-strong);
+  color: var(--color-charcoal);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: 6px 8px;
@@ -50,17 +50,17 @@
 
 .depreciation__rate-input:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-soft);
+  border-color: var(--color-olive);
+  box-shadow: 0 0 0 3px var(--color-olive-ring);
 }
 
 .depreciation__amount {
   margin: 0;
   font-size: 0.92rem;
-  color: var(--color-text-muted);
+  color: var(--color-charcoal-muted);
 }
 
 .depreciation__amount strong {
-  color: var(--color-text-strong);
+  color: var(--color-charcoal);
   font-weight: 700;
 }

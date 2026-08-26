@@ -160,6 +160,11 @@ export function useVehicleCostForm() {
           customExpenses: prev.customExpenses.filter((expense) => expense.id !== id),
         }));
       },
+
+      /** "נקה הכל" - מאפס את הטופס למצב ההתחלתי. לא נוגע בשום נוסחת חישוב. */
+      resetForm() {
+        setForm(createInitialState());
+      },
     }),
     [],
   );

@@ -1,8 +1,10 @@
+import type { ComponentType } from 'react';
 import './SegmentedControl.css';
 
 interface SegmentedOption<T extends string> {
   value: T;
   label: string;
+  icon?: ComponentType<{ size?: number; strokeWidth?: number }>;
 }
 
 interface SegmentedControlProps<T extends string> {
@@ -23,6 +25,7 @@ export function SegmentedControl<T extends string>({
     <div className="segmented-control" role="group" aria-label={ariaLabel}>
       {options.map((option) => {
         const isSelected = option.value === value;
+        const Icon = option.icon;
         return (
           <button
             key={option.value}
@@ -31,6 +34,7 @@ export function SegmentedControl<T extends string>({
             aria-pressed={isSelected}
             onClick={() => onChange(option.value)}
           >
+            {Icon && <Icon size={16} strokeWidth={1.8} />}
             {option.label}
           </button>
         );

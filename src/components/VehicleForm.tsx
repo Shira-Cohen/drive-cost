@@ -4,6 +4,7 @@ import { AdvancedSettingsSection } from './AdvancedSettingsSection';
 import { AnnualExpensesSection } from './AnnualExpensesSection';
 import { AnnualKmSection } from './AnnualKmSection';
 import { DepreciationSection } from './DepreciationSection';
+import { FormActions } from './FormActions';
 import { FuelSection } from './FuelSection';
 import './VehicleForm.css';
 
@@ -23,6 +24,7 @@ export function VehicleForm({ form, actions }: VehicleFormProps) {
       <div className="vehicle-form__advanced">
         <AdvancedSettingsSection form={form} actions={actions} />
       </div>
+      <FormActions onReset={actions.resetForm} />
     </div>
   );
 }

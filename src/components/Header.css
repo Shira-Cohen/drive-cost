@@ -1,82 +1,61 @@
-.app-header {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 16px;
+.site-header {
+  background: var(--color-cream);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.app-header__brand {
+.site-header__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px 64px;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  margin-bottom: 16px;
+  justify-content: space-between;
 }
 
-.app-header__brand-mark {
-  display: inline-flex;
+.site-header__logo {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.site-header__links {
+  display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 22px;
 }
 
-.app-header__brand-tick {
-  display: inline-block;
-  width: 4px;
-  height: 13px;
-  border-radius: 2px;
+.site-header__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-charcoal-muted);
+  text-decoration: none;
 }
 
-/*
- * טונים עמוקים מעט יותר מצבעי פס הפירוק בכרטיס (index.css --chart-*) - אלה
- * מאומתים לרקע הסגול הכהה; כאן הסימן יושב על רקע העמוד הבהיר, ולכן דורש גרסה
- * רוויה/כהה יותר של אותם צבעים כדי שיישאר ברור ולא "שטוף".
- */
-.app-header__brand-tick--energy {
-  background: #f0923f;
+.site-header__link:hover {
+  color: var(--color-charcoal);
+  text-decoration: underline;
 }
 
-.app-header__brand-tick--maintenance {
-  background: #2bb894;
+@media (max-width: 1080px) {
+  .site-header__inner {
+    padding: 16px 40px;
+  }
 }
 
-.app-header__brand-tick--insurance {
-  background: #e2a916;
-}
-
-.app-header__brand-tick--depreciation {
-  background: #e2685f;
-}
-
-.app-header__brand-word {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--color-text-muted);
-}
-
-.app-header__title {
-  font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  color: var(--color-text-strong);
-  margin: 0 0 6px;
-  line-height: 1.2;
-}
-
-.app-header__subtitle {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  margin: 0;
-  line-height: 1.5;
-}
-
-@media (max-width: 640px) {
-  .app-header__title {
-    font-size: 1.5rem;
+@media (max-width: 480px) {
+  .site-header__inner {
+    padding: 14px 16px;
   }
 
-  .app-header__subtitle {
-    font-size: 0.88rem;
+  .site-header__logo {
+    height: 28px;
+  }
+
+  .site-header__links {
+    gap: 14px;
+  }
+
+  .site-header__link {
+    font-size: 0.8rem;
   }
 }

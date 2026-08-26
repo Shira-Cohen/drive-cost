@@ -50,7 +50,7 @@ export interface VehicleCostFormState {
  * קבוצת-על שאליה שייך כל פריט פירוט - משמשת לצביעה ולקיבוץ העלות לק"מ
  * ל-5 מקטעים בפס הפירוק הקומפקטי בכרטיס התוצאה.
  */
-export type CostGroupKey = 'energy' | 'maintenance' | 'insurance' | 'depreciation' | 'other';
+export type CostGroupKey = 'energy' | 'maintenance' | 'insurance' | 'depreciation' | 'licensing';
 
 /** פריט בפירוט העלות לק"מ (הרשימה המפורטת - "הצג פירוט"). */
 export interface CostBreakdownItem {

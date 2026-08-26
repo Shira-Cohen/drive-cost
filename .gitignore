@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Design reference material (mockups etc.) - not part of the shipped app
+design-reference/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

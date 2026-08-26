@@ -1,0 +1,28 @@
+.savings-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--color-olive-bg);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.savings-tip__icon {
+  flex-shrink: 0;
+  color: var(--color-olive);
+  margin-top: 2px;
+}
+
+.savings-tip__title {
+  margin: 0 0 2px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.savings-tip__body {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-charcoal-muted);
+  line-height: 1.5;
+}

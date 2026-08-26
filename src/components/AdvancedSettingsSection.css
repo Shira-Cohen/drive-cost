@@ -28,7 +28,7 @@
   min-width: 0;
   font-family: inherit;
   font-size: 0.95rem;
-  color: var(--color-text-strong);
+  color: var(--color-charcoal);
   background: var(--color-surface);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -37,8 +37,8 @@
 
 .advanced-settings__custom-name:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-soft);
+  border-color: var(--color-olive);
+  box-shadow: 0 0 0 3px var(--color-olive-ring);
 }
 
 .advanced-settings__custom-amount {
@@ -54,7 +54,7 @@
   box-sizing: border-box;
   font-family: inherit;
   font-size: 0.95rem;
-  color: var(--color-text-strong);
+  color: var(--color-charcoal);
   background: var(--color-surface);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -71,8 +71,8 @@
 
 .advanced-settings__custom-amount-input:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-soft);
+  border-color: var(--color-olive);
+  box-shadow: 0 0 0 3px var(--color-olive-ring);
 }
 
 .advanced-settings__custom-amount-unit {
@@ -80,7 +80,7 @@
   inset-inline-start: 12px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-charcoal-muted);
   pointer-events: none;
 }
 
@@ -93,7 +93,7 @@
   justify-content: center;
   font-size: 1.3rem;
   line-height: 1;
-  color: var(--color-text-muted);
+  color: var(--color-charcoal-muted);
   background: var(--color-surface);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -110,8 +110,8 @@
   font-family: inherit;
   font-size: 0.92rem;
   font-weight: 600;
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
+  color: var(--color-olive-strong);
+  background: var(--color-olive-bg);
   border: none;
   border-radius: var(--radius-md);
   padding: 10px 16px;
@@ -120,5 +120,5 @@
 }
 
 .advanced-settings__add-button:hover {
-  background: var(--color-primary-soft-hover);
+  background: var(--color-border);
 }

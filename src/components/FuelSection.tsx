@@ -1,8 +1,8 @@
+import { Car, Fuel, Zap } from 'lucide-react';
 import { FUEL_TYPE_LABELS, FUEL_TYPE_ORDER } from '../constants/labels';
 import type { VehicleCostFormActions } from '../hooks/useVehicleCostForm';
 import type { VehicleCostFormState } from '../types';
 import { FormSection } from './shared/FormSection';
-import { BoltIcon, FuelIcon } from './shared/icons';
 import { NumberField } from './shared/NumberField';
 import { SegmentedControl } from './shared/SegmentedControl';
 import './FuelSection.css';
@@ -15,6 +15,7 @@ interface FuelSectionProps {
 const FUEL_TYPE_OPTIONS = FUEL_TYPE_ORDER.map((value) => ({
   value,
   label: FUEL_TYPE_LABELS[value],
+  icon: value === 'electric' ? Zap : Fuel,
 }));
 
 /** בחירת סוג הנעה, ולפיה שדות צריכת אנרגיה ומחיר. */
@@ -22,7 +23,7 @@ export function FuelSection({ form, actions }: FuelSectionProps) {
   const isElectric = form.fuelType === 'electric';
 
   return (
-    <FormSection title="הרכב שלך" icon={isElectric ? BoltIcon : FuelIcon}>
+    <FormSection title="הרכב שלך" icon={Car}>
       <SegmentedControl
         ariaLabel="סוג הנעה"
         options={FUEL_TYPE_OPTIONS}

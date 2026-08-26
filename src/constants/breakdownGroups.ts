@@ -1,30 +1,32 @@
-// הגדרת 5 קבוצות-העל של פירוק העלות - משמשות גם בפס הקומפקטי בכרטיס התוצאה
-// וגם לצביעת השורות ברשימת "הצג פירוט", כך שאותו צבע מזהה את אותה קבוצה בכל מקום.
+// הגדרת 5 קבוצות-העל של פירוק העלות - משמשות גם בפס הפירוק וגם באריחי הפירוט.
+// זו קיבוץ/תיוג תצוגתי בלבד: אותם שדות מספריים מ-CostResult, מקובצים מחדש
+// כדי להתאים ל-5 הקטגוריות שהתבקשו (דלק, ירידת ערך, ביטוח, טיפולים, רישוי ואגרות).
+// שום נוסחת חישוב לא משתנה.
 
 import type { CostGroupKey } from '../types';
 
 export const COST_GROUP_LABELS: Record<CostGroupKey, string> = {
-  energy: 'דלק / חשמל',
-  maintenance: 'תחזוקה',
-  insurance: 'ביטוח ורישוי',
+  energy: 'דלק',
   depreciation: 'ירידת ערך',
-  other: 'הוצאות נוספות',
+  insurance: 'ביטוח',
+  maintenance: 'טיפולים ותיקונים',
+  licensing: 'רישוי ואגרות',
 };
 
-/** משתני צבע ה-CSS שמייצגים כל קבוצה (מאומתים על רקע כרטיס התוצאה - ראו index.css). */
+/** משתני צבע ה-CSS שמייצגים כל קבוצה (מאומתים על משטח בהיר - ראו index.css). */
 export const COST_GROUP_COLOR_VAR: Record<CostGroupKey, string> = {
-  energy: 'var(--chart-energy)',
-  maintenance: 'var(--chart-maintenance)',
-  insurance: 'var(--chart-insurance)',
+  energy: 'var(--chart-fuel)',
   depreciation: 'var(--chart-depreciation)',
-  other: 'var(--chart-other)',
+  insurance: 'var(--chart-insurance)',
+  maintenance: 'var(--chart-maintenance)',
+  licensing: 'var(--chart-licensing)',
 };
 
-/** סדר קבוע להצגה - זהה בפס הקומפקטי וברשימה המפורטת. */
+/** סדר קבוע להצגה - זהה בפס הפירוק ובאריחי הפירוט. */
 export const COST_GROUP_ORDER: CostGroupKey[] = [
   'energy',
-  'maintenance',
-  'insurance',
   'depreciation',
-  'other',
+  'insurance',
+  'maintenance',
+  'licensing',
 ];

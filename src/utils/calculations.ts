@@ -131,29 +131,34 @@ export function getCostBreakdown(
       group: 'insurance',
     },
     {
-      key: 'license',
-      label: 'טסט ורישוי',
-      amountPerKm: result.licenseCostPerKm,
-      group: 'insurance',
-    },
-    {
       key: 'depreciation',
       label: 'ירידת ערך',
       amountPerKm: result.depreciationCostPerKm,
       group: 'depreciation',
     },
-    { key: 'financing', label: 'מימון', amountPerKm: result.financingCostPerKm, group: 'other' },
+    {
+      key: 'license',
+      label: 'טסט ורישוי',
+      amountPerKm: result.licenseCostPerKm,
+      group: 'licensing',
+    },
+    {
+      key: 'financing',
+      label: 'מימון',
+      amountPerKm: result.financingCostPerKm,
+      group: 'licensing',
+    },
     {
       key: 'parkingTolls',
       label: 'חניה ואגרות',
       amountPerKm: result.parkingTollsCostPerKm,
-      group: 'other',
+      group: 'licensing',
     },
     {
       key: 'custom',
       label: 'הוצאות נוספות',
       amountPerKm: result.customExpensesCostPerKm,
-      group: 'other',
+      group: 'licensing',
     },
   ];
 }
