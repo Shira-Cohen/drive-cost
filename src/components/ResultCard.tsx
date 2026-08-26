@@ -4,7 +4,6 @@ import type { CostResult, VehicleCostFormState } from '../types';
 import { CostBreakdownBar } from './CostBreakdownBar';
 import { ExpenseBreakdown } from './ExpenseBreakdown';
 import { FuelGauge } from './FuelGauge';
-import { SavingsTip } from './SavingsTip';
 import './ResultCard.css';
 
 interface ResultCardProps {
@@ -65,7 +64,6 @@ export function ResultCard({ result, form }: ResultCardProps) {
             fuelType={form.fuelType}
           />
           <CostBreakdownBar groups={breakdownGroups} totalPerKm={fullCostPerKm} />
-          <SavingsTip fullCostPerKm={fullCostPerKm} />
         </>
       )}
     </aside>
