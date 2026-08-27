@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import type { NumericInput } from '../../types';
+import { blurOnWheel } from '../../utils/dom';
 import './NumberField.css';
 
 interface NumberFieldProps {
@@ -50,6 +51,7 @@ export function NumberField({
             const raw = event.target.value;
             onChange(raw === '' ? '' : Number(raw));
           }}
+          onWheel={blurOnWheel}
         />
         {unit && <span className="number-field__unit">{unit}</span>}
       </div>

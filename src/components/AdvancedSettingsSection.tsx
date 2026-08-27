@@ -3,6 +3,7 @@ import type { VehicleCostFormActions } from '../hooks/useVehicleCostForm';
 import type { VehicleCostFormState } from '../types';
 import { CollapsibleSection } from './shared/CollapsibleSection';
 import { NumberField } from './shared/NumberField';
+import { blurOnWheel } from '../utils/dom';
 import './AdvancedSettingsSection.css';
 
 interface AdvancedSettingsSectionProps {
@@ -74,6 +75,7 @@ export function AdvancedSettingsSection({ form, actions }: AdvancedSettingsSecti
                     amount: raw === '' ? '' : Number(raw),
                   });
                 }}
+                onWheel={blurOnWheel}
               />
               <span className="advanced-settings__custom-amount-unit">₪</span>
             </div>

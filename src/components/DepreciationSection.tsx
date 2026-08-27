@@ -1,6 +1,7 @@
 import { TrendingDown } from 'lucide-react';
 import type { VehicleCostFormActions } from '../hooks/useVehicleCostForm';
 import type { VehicleCostFormState } from '../types';
+import { blurOnWheel } from '../utils/dom';
 import { formatWholeCurrency } from '../utils/format';
 import { FormSection } from './shared/FormSection';
 import { NumberField } from './shared/NumberField';
@@ -41,6 +42,7 @@ export function DepreciationSection({ form, actions }: DepreciationSectionProps)
                 const raw = event.target.value;
                 actions.setDepreciationPercent(raw === '' ? 0 : Number(raw));
               }}
+              onWheel={blurOnWheel}
               autoFocus
             />
             <span>% בשנה</span>
